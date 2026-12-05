@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 ROOT=Path(__file__).resolve().parent.parent
 HERE=Path(__file__).resolve().parent
 app=FastAPI(title="Research Portfolio API",version="1.0")
-app.add_middleware(CORSMiddleware,allow_origins=["https://nauman-irshad.github.io","http://localhost:8000"],allow_methods=["GET","POST"],allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware,allow_origins=["https://nauman-irshad.github.io"],allow_methods=["GET","POST"],allow_headers=["Content-Type"])
 NAMES=["cardiorisk","dermascreen","diabetes-pakistan","psl2urdu-clinic","sehatagent-ai","rescuefuel-ai","distillery-ai","decisiontrail","voicewall"]
 def folder(n):
     if n not in NAMES: raise HTTPException(404,"Unknown project")
@@ -64,3 +64,85 @@ def mount(name,path):
     app.mount("/services/"+name,module.app)
 for n,p in {"dermascreen":"backend.py","diabetes-pakistan":"backend.py","sehatagent-ai":"backend.py","distillery-ai":"backend/main.py","decisiontrail":"backend/main.py","voicewall":"backend/main.py"}.items():
     mount(n,folder(n)/p)
+
+# Public competition API: least privilege, bounded resource usage, no browser secrets.
+import time, asyncio
+from collections import OrderedDict, deque
+from fastapi import Request
+from fastapi.responses import Response
+
+MAX_CLIENTS=2048
+WINDOW=60
+PER_CLIENT=60
+GLOBAL_LIMIT=300
+clients=OrderedDict()
+global_requests=deque()
+slots=asyncio.Semaphore(8)
+ORIGIN="https://nauman-irshad.github.io"
+PUBLIC_GET={"/","/health","/docs","/openapi.json","/redoc",
+    "/services/dermascreen/api/v1/health","/services/dermascreen/api/v1/model-info","/services/dermascreen/api/v1/demo",
+    "/services/diabetes-pakistan/api/health","/services/diabetes-pakistan/api/statistics","/services/diabetes-pakistan/api/resources",
+    "/services/sehatagent-ai/api/health","/services/sehatagent-ai/api/facilities","/services/sehatagent-ai/facilities",
+    "/services/sehatagent-ai/api/stats","/services/sehatagent-ai/api/helplines","/services/sehatagent-ai/helplines","/services/sehatagent-ai/api/navigation",
+    "/services/distillery-ai/health","/services/decisiontrail/health","/services/voicewall/health"}
+PUBLIC_POST={"/services/distillery-ai/api/roi","/services/decisiontrail/api/analyze","/services/voicewall/api/parse"}
+def allowed(path,method):
+    return (method in ("GET","HEAD") and (path in PUBLIC_GET or path in {"/api/"+n+"/"+a for n in NAMES for a in ("demo","model-results")})) or (method=="POST" and path in PUBLIC_POST)
+
+@app.middleware("http")
+async def protect(request:Request,call_next):
+    def finish(response):
+        for k,v in {"X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Strict-Transport-Security":"max-age=31536000","Cache-Control":"no-store"}.items():
+            response.headers[k]=v
+        if request.url.path not in ("/docs","/redoc"):
+            response.headers["Content-Security-Policy"]="default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        if request.headers.get("origin")==ORIGIN:
+            response.headers["Access-Control-Allow-Origin"]=ORIGIN
+            response.headers["Vary"]="Origin"
+        return response
+    def reject(code,msg):
+        return finish(JSONResponse({"detail":msg},status_code=code))
+    origin=request.headers.get("origin")
+    if origin and origin!=ORIGIN: return reject(403,"Origin not allowed")
+    method=request.method
+    if method=="OPTIONS":
+        if origin!=ORIGIN or not allowed(request.url.path,request.headers.get("access-control-request-method","")): return reject(403,"Preflight denied")
+        return finish(Response(status_code=204,headers={"Access-Control-Allow-Methods":"GET, POST, HEAD","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"600"}))
+    if not allowed(request.url.path,method): return reject(404,"Endpoint unavailable")
+    if len(request.scope.get("query_string",b""))>1024: return reject(414,"Query too long")
+    # Do not trust arbitrary caller-supplied forwarded-IP headers.
+    key=request.client.host if request.client else "unknown"
+    now=time.monotonic()
+    while global_requests and global_requests[0]<=now-WINDOW: global_requests.popleft()
+    if len(global_requests)>=GLOBAL_LIMIT: return reject(429,"Rate limit reached")
+    q=clients.setdefault(key,deque())
+    clients.move_to_end(key)
+    if len(clients)>MAX_CLIENTS: clients.popitem(last=False)
+    while q and q[0]<=now-WINDOW: q.popleft()
+    if len(q)>=PER_CLIENT: return reject(429,"Rate limit reached")
+    q.append(now);global_requests.append(now)
+    if method=="POST":
+        if request.headers.get("content-type","").split(";")[0].strip().lower()!="application/json": return reject(415,"JSON required")
+        try:
+            declared=int(request.headers.get("content-length","0"))
+        except ValueError: return reject(400,"Invalid length")
+        if declared<0 or declared>32768: return reject(413,"Request too large")
+        body=bytearray()
+        try:
+            async with asyncio.timeout(8):
+                async for chunk in request.stream():
+                    body.extend(chunk)
+                    if len(body)>32768: return reject(413,"Request too large")
+        except TimeoutError: return reject(408,"Request timeout")
+        # Starlette replays cached request body to downstream ASGI.
+        request._body=bytes(body)
+    try:
+        await asyncio.wait_for(slots.acquire(),timeout=1)
+    except TimeoutError: return reject(503,"Service busy")
+    try:
+        response=await call_next(request)
+        return finish(response)
+    except Exception:
+        return reject(500,"Request could not be completed")
+    finally:
+        slots.release()
