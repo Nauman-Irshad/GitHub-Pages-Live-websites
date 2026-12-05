@@ -1,0 +1,116 @@
+{
+  "project": "decisiontrail",
+  "dataset": "AMI Meeting Corpus via Decision Bench",
+  "task": "Classify a highlighted utterance as decision, action item or neither.",
+  "source": "https://github.com/atlanai/decision-bench",
+  "method": "Meeting-disjoint split by sorted meeting IDs, every fourth meeting held out. Train-only token counts.",
+  "limitation": "Very small annotated subset; classification only, not decision extraction, reversal tracking or source-verification benchmark.",
+  "n": 30,
+  "classes": [
+    "action_item",
+    "decision",
+    "neither"
+  ],
+  "train": 22,
+  "test": 8,
+  "models": [
+    {
+      "name": "Majority baseline",
+      "accuracy": 0.125,
+      "macro_precision": 0.041666666666666664,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.07407407407407407,
+      "confusion": [
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "action_item",
+          "support": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "decision",
+          "support": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "neither",
+          "support": 1,
+          "precision": 0.125,
+          "recall": 1,
+          "f1": 0.2222222222222222
+        }
+      ]
+    },
+    {
+      "name": "Multinomial naive Bayes",
+      "accuracy": 0.625,
+      "macro_precision": 0.4222222222222222,
+      "macro_recall": 0.47222222222222215,
+      "macro_f1": 0.44444444444444436,
+      "confusion": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "action_item",
+          "support": 4,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665
+        },
+        {
+          "label": "decision",
+          "support": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        {
+          "label": "neither",
+          "support": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ]
+    }
+  ],
+  "extras": {
+    "vocabulary_size": 208
+  },
+  "clinical_use": false
+}

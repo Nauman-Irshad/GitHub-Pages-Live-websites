@@ -1,0 +1,427 @@
+{
+  "project": "voicewall",
+  "dataset": "CLINC150 / CLINC OOS evaluation",
+  "source": "https://github.com/clinc/oos-eval",
+  "task": "Classify ten planning-related written assistant intents.",
+  "train": 1000,
+  "test": 300,
+  "n": 1300,
+  "classes": [
+    "alarm",
+    "calendar",
+    "calendar_update",
+    "meeting_schedule",
+    "reminder",
+    "reminder_update",
+    "schedule_meeting",
+    "timer",
+    "todo_list",
+    "todo_list_update"
+  ],
+  "models": [
+    {
+      "name": "Majority baseline",
+      "accuracy": 0.1,
+      "macro_precision": 0.01,
+      "macro_recall": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "confusion": [
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "alarm",
+          "support": 30,
+          "precision": 0.1,
+          "recall": 1,
+          "f1": 0.18181818181818182
+        },
+        {
+          "label": "calendar",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "calendar_update",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "meeting_schedule",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "reminder",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "reminder_update",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "schedule_meeting",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "timer",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "todo_list",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "todo_list_update",
+          "support": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ]
+    },
+    {
+      "name": "Multinomial naive Bayes",
+      "accuracy": 0.9266666666666666,
+      "macro_precision": 0.9313855783321857,
+      "macro_recall": 0.9266666666666667,
+      "macro_f1": 0.9251674242278659,
+      "confusion": [
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          7,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          29,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          27,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          29,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          25,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          28
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "alarm",
+          "support": 30,
+          "precision": 0.967741935483871,
+          "recall": 1,
+          "f1": 0.9836065573770492
+        },
+        {
+          "label": "calendar",
+          "support": 30,
+          "precision": 1,
+          "recall": 0.7,
+          "f1": 0.8235294117647058
+        },
+        {
+          "label": "calendar_update",
+          "support": 30,
+          "precision": 0.8055555555555556,
+          "recall": 0.9666666666666667,
+          "f1": 0.8787878787878789
+        },
+        {
+          "label": "meeting_schedule",
+          "support": 30,
+          "precision": 0.9666666666666667,
+          "recall": 0.9666666666666667,
+          "f1": 0.9666666666666667
+        },
+        {
+          "label": "reminder",
+          "support": 30,
+          "precision": 0.9375,
+          "recall": 1,
+          "f1": 0.967741935483871
+        },
+        {
+          "label": "reminder_update",
+          "support": 30,
+          "precision": 0.9375,
+          "recall": 1,
+          "f1": 0.967741935483871
+        },
+        {
+          "label": "schedule_meeting",
+          "support": 30,
+          "precision": 0.9310344827586207,
+          "recall": 0.9,
+          "f1": 0.9152542372881356
+        },
+        {
+          "label": "timer",
+          "support": 30,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.983050847457627
+        },
+        {
+          "label": "todo_list",
+          "support": 30,
+          "precision": 0.8928571428571429,
+          "recall": 0.8333333333333334,
+          "f1": 0.8620689655172413
+        },
+        {
+          "label": "todo_list_update",
+          "support": 30,
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129
+        }
+      ]
+    }
+  ],
+  "method": "Official train and test partitions restricted to ten intents; exact normalized duplicates removed, train-test overlap excluded. Training-only word counts.",
+  "limitation": "English text-intent proxy, not speech recognition, task-time extraction or wallpaper automation."
+}

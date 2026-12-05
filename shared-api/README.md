@@ -1,0 +1,1 @@
+Shared free-tier API for nine projects. Fixed benchmark demonstrations use saved model parameters, not patient inputs. Existing functional nonclinical endpoints mounted under /services. No clinical validation, live dispatch, LLM credentials or persistent database configured.
