@@ -1,6 +1,6 @@
 # CardioRisk research prototype
 
-Static educational website based on the uploaded CardioRisk screening/deployment guide. The public website **does not calculate clinical risk bands or percentages**. It offers a local form with current-symptom warning, fictional example, information completeness, a clinician discussion sheet, selected English/Urdu interface translations, and print/text export. No localStorage, analytics, or health-input upload is implemented in the frontend. No clinical claims.
+Static educational website based on the uploaded CardioRisk screening/deployment guide. The public website **does not calculate clinical risk bands or percentages**. It offers a local form with current-symptom warning, fictional example, information completeness, a clinician discussion sheet, English-only interface, and print/text export. No localStorage, analytics, or health-input upload is implemented in the frontend. No clinical claims.
 
 ## Run locally
 
