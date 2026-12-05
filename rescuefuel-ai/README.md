@@ -1,0 +1,2 @@
+# RescueFuel AI
+Synthetic roadside assistance demonstration for AICD 2027. Data generated with LCG seed 2027; distance 0.5–20 km, traffic 0–1, speed 20–60 km/h, queue 0–3. Target = 4 + 60*distance/speed + 12*traffic + 3*queue + uniform noise [-3,3]. Features rounded to three decimals. Every fifth row held out. Run `node train.js` to reproduce metrics. Browser planner uses trained regression and fictional providers; no external dispatch or LLM. Team: Nauman Irshad Ali Shah, Umer Amir, Ali Ahmad.

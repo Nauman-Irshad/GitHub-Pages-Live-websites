@@ -1,0 +1,29 @@
+{
+  "data": "Synthetic simulation, not real dispatch records",
+  "rows": 1200,
+  "train": 960,
+  "test": 240,
+  "seed": 2027,
+  "models": [
+    {
+      "name": "Mean baseline",
+      "MAE": 10.111,
+      "RMSE": 12.511,
+      "R2": -0.0022
+    },
+    {
+      "name": "Linear regression",
+      "MAE": 1.43,
+      "RMSE": 1.68,
+      "R2": 0.9819
+    }
+  ],
+  "weights": [
+    4.17805141242777,
+    0.49738747863775795,
+    12.046763096135093,
+    -0.28580512985920603,
+    9.199846406127975,
+    19.632133225705406
+  ]
+}
