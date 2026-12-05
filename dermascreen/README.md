@@ -13,3 +13,6 @@ GitHub Pages supports the static frontend only. Use a separate Python-capable ho
 
 ## Release gates
 Train and calibrate a suitable model with properly licensed data, grouped splits and external smartphone-image evaluation. Validate OOD rejection, skin-tone subgroup performance and explainability. Require clinical and regulatory review before enabling medical screening. No medical metrics are claimed.
+
+## Backend v0.2 verification
+The homepage includes an API test console. On a Python host it checks `/api/v1/health` and runs `/api/v1/demo` using a generated non-medical test pattern. No personal image is sent by the frontend. In GitHub Pages mode the server test is disabled because Pages cannot run Python. Local TestClient checks passed for health, model-info, demo, documentation, dark synthetic upload and invalid upload rejection. Production hosting and browser rendering have not been verified.
