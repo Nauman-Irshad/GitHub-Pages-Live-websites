@@ -1,0 +1,2 @@
+# Research model experiment
+Run node research/train.js <path-to-source-json> from the project folder. Source: https://archive.ics.uci.edu/dataset/45/heart+disease. Use data/cleveland.json. This is a retrospective research experiment only, not clinical software. Fixed hyperparameters and a stratified split; no external validation.

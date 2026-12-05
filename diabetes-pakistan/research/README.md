@@ -1,0 +1,2 @@
+# Research model experiment
+Run node research/train.js <path-to-source-json> from the project folder. Source: https://github.com/plotly/datasets/blob/master/diabetes.csv. Convert the linked source CSV to a JSON array using the original header and numeric values. Raw data is not redistributed here because third-party dataset terms have not been confirmed. This is a retrospective research experiment only, not clinical software. Fixed hyperparameters and a stratified split; no external validation.
