@@ -1,0 +1,8 @@
+{
+  "title": "Published Pakistan Sign Language dataset inventory",
+  "source": "Mendeley Data and Data in Brief",
+  "source_url": "https://data.mendeley.com/datasets/3pvnnckxyb/2",
+  "scope": "Published dataset counts and catalog metadata, not video samples, landmarks or clinic-specific sign labels. No signer images are redistributed; no recognition model is trained.",
+  "rows": 5,
+  "transformation": "Manually transcribed published factual aggregates or catalog metadata; no synthetic observations."
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "year": 2024,
+    "indicator": "Adults living with diabetes",
+    "value": 34532400,
+    "unit": "people",
+    "type": "estimate"
+  },
+  {
+    "year": 2024,
+    "indicator": "Age-standardised diabetes prevalence",
+    "value": 31.4,
+    "unit": "percent",
+    "type": "estimate"
+  },
+  {
+    "year": 2050,
+    "indicator": "Age-standardised diabetes prevalence",
+    "value": 34.2,
+    "unit": "percent",
+    "type": "projection"
+  }
+]

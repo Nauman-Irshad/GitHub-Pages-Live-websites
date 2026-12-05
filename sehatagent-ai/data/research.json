@@ -1,0 +1,32 @@
+[
+  {
+    "year": 2022,
+    "indicator": "Public hospitals",
+    "value": 1284,
+    "unit": "facilities"
+  },
+  {
+    "year": 2022,
+    "indicator": "Registered nurses",
+    "value": 127855,
+    "unit": "people"
+  },
+  {
+    "year": 2022,
+    "indicator": "Lady health visitors",
+    "value": 24022,
+    "unit": "people"
+  },
+  {
+    "year": 2022,
+    "indicator": "Beds in health institutions",
+    "value": 151661,
+    "unit": "beds"
+  },
+  {
+    "year": 2022,
+    "indicator": "Doctor-to-nurse ratio",
+    "value": 2.2,
+    "unit": "ratio"
+  }
+]

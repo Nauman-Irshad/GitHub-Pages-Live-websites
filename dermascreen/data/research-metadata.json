@@ -1,0 +1,8 @@
+{
+  "title": "HAM10000 published lesion-class counts",
+  "source": "HAM10000 (Tschandl et al., Scientific Data 2018); class counts reported in PLOS ONE 2023",
+  "source_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0284437",
+  "scope": "Seven aggregate class counts from 10,015 dermoscopic images. Original dataset: https://doi.org/10.1038/sdata.2018.161 (ISIC training data CC BY-NC; no images redistributed here). These are research dataset counts, not prevalence, smartphone-photo accuracy, or diagnosis.",
+  "rows": 7,
+  "transformation": "Manually transcribed published factual aggregates or catalog metadata; no synthetic observations."
+}

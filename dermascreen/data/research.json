@@ -1,0 +1,37 @@
+[
+  {
+    "code": "nv",
+    "lesion": "Melanocytic nevi",
+    "images": 6705
+  },
+  {
+    "code": "mel",
+    "lesion": "Melanoma",
+    "images": 1113
+  },
+  {
+    "code": "bkl",
+    "lesion": "Benign keratosis-like lesions",
+    "images": 1099
+  },
+  {
+    "code": "bcc",
+    "lesion": "Basal cell carcinoma",
+    "images": 514
+  },
+  {
+    "code": "akiec",
+    "lesion": "Actinic keratosis / intraepithelial carcinoma",
+    "images": 327
+  },
+  {
+    "code": "vasc",
+    "lesion": "Vascular lesions",
+    "images": 142
+  },
+  {
+    "code": "df",
+    "lesion": "Dermatofibroma",
+    "images": 115
+  }
+]

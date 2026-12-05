@@ -1,0 +1,8 @@
+{
+  "title": "Pakistan healthcare infrastructure",
+  "source": "Pakistan Bureau of Statistics — Social Statistics",
+  "source_url": "https://www.pbs.gov.pk/docs/social-statistics/",
+  "scope": "Published national aggregate counts for 2022. These are historical totals, not a live hospital directory, availability, or verified referral information.",
+  "rows": 5,
+  "transformation": "Manually transcribed published factual aggregates or catalog metadata; no synthetic observations."
+}

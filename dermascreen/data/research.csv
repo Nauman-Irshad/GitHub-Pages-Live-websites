@@ -1,0 +1,8 @@
+code,lesion,images
+"nv","Melanocytic nevi","6705"
+"mel","Melanoma","1113"
+"bkl","Benign keratosis-like lesions","1099"
+"bcc","Basal cell carcinoma","514"
+"akiec","Actinic keratosis / intraepithelial carcinoma","327"
+"vasc","Vascular lesions","142"
+"df","Dermatofibroma","115"

@@ -1,0 +1,8 @@
+{
+  "title": "Pakistan diabetes burden — published estimates",
+  "source": "International Diabetes Federation, Diabetes Atlas 11th edition (2025)",
+  "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK618744/table/wrap_table-3.5/",
+  "scope": "Country-level estimates for adults aged 20–79, not individual glucose records. 2050 is a projection, not an observed count. 2024 absolute count is from the IDF country profile (https://idf.org/our-network/regions-and-members/middle-east-and-north-africa/members/Pakistan/). Estimates are not a clinical prediction model.",
+  "rows": 3,
+  "transformation": "Manually transcribed published factual aggregates or catalog metadata; no synthetic observations."
+}
