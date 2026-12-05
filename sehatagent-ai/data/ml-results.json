@@ -1,7 +1,7 @@
 {
   "project": "sehatagent-ai",
   "dataset": "MedQueryIntent-Real",
-  "task": "Classify six frequent published medical search intent categories.",
+  "task": "Classify four frequent published medical search intent categories.",
   "source": "https://github.com/yingchengsun/MedQueryIntent",
   "method": "Exact normalized text deduplication, deterministic subset up to 350 per class, stratified 80/20 split, train-only token counts.",
   "limitation": "Search-intent routing proxy, not patient triage, symptom diagnosis, Urdu understanding or referral safety. No clinical use.",
