@@ -1,0 +1,326 @@
+{
+  "project": "dermascreen",
+  "dataset": "UCI Dermatology",
+  "task": "Classify six erythemato-squamous disease labels using clinical and histopathological tabular attributes.",
+  "source": "https://archive.ics.uci.edu/dataset/33/dermatology",
+  "method": "Stratified 80/20 row split, seed 20261206; train-only median imputation and scaling.",
+  "limitation": "Tabular proxy; not dermoscopy, skin photographs, or melanoma diagnosis. Small historical cohort; no clinical use.",
+  "n": 366,
+  "classes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "train": 294,
+  "test": 72,
+  "models": [
+    {
+      "name": "Majority baseline",
+      "accuracy": 0.3055555555555556,
+      "macro_precision": 0.05092592592592593,
+      "macro_recall": 0.16666666666666666,
+      "macro_f1": 0.07801418439716312,
+      "confusion": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "1",
+          "support": 22,
+          "precision": 0.3055555555555556,
+          "recall": 1,
+          "f1": 0.46808510638297873
+        },
+        {
+          "label": "2",
+          "support": 12,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "3",
+          "support": 14,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "4",
+          "support": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "5",
+          "support": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "6",
+          "support": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ]
+    },
+    {
+      "name": "5-NN classifier",
+      "accuracy": 0.9583333333333334,
+      "macro_precision": 0.9545454545454546,
+      "macro_recall": 0.9555555555555556,
+      "macro_f1": 0.9544513457556936,
+      "confusion": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "1",
+          "support": 22,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "2",
+          "support": 12,
+          "precision": 0.9090909090909091,
+          "recall": 0.8333333333333334,
+          "f1": 0.8695652173913043
+        },
+        {
+          "label": "3",
+          "support": 14,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "4",
+          "support": 10,
+          "precision": 0.8181818181818182,
+          "recall": 0.9,
+          "f1": 0.8571428571428572
+        },
+        {
+          "label": "5",
+          "support": 10,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "6",
+          "support": 4,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      ]
+    },
+    {
+      "name": "Depth-4 decision tree",
+      "accuracy": 0.875,
+      "macro_precision": 0.7423245614035089,
+      "macro_recall": 0.7618686868686869,
+      "macro_f1": 0.7440332305298547,
+      "confusion": [
+        [
+          21,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "label": "1",
+          "support": 22,
+          "precision": 1,
+          "recall": 0.9545454545454546,
+          "f1": 0.9767441860465117
+        },
+        {
+          "label": "2",
+          "support": 12,
+          "precision": 0.5789473684210527,
+          "recall": 0.9166666666666666,
+          "f1": 0.7096774193548387
+        },
+        {
+          "label": "3",
+          "support": 14,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "4",
+          "support": 10,
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1": 0.7777777777777777
+        },
+        {
+          "label": "5",
+          "support": 10,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "label": "6",
+          "support": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ]
+    }
+  ],
+  "extras": {},
+  "clinical_use": false
+}
