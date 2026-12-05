@@ -1,0 +1,102 @@
+{
+  "source": "https://zakat.punjab.gov.pk/provincial-level-hospitals",
+  "note": "Selected public listings; not live availability. Confirm services directly.",
+  "facilities": [
+    {
+      "city": "Lahore",
+      "name": "Sir Ganga Ram Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Services Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Lahore General Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Mayo Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Punjab Institute of Cardiology"
+    },
+    {
+      "city": "Lahore",
+      "name": "Jinnah Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Children Hospital, Institute of Child Health"
+    },
+    {
+      "city": "Lahore",
+      "name": "Lady Aitchison Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Lady Willingdon Hospital"
+    },
+    {
+      "city": "Lahore",
+      "name": "Institute of Nuclear Medicine and Oncology (INMOL)"
+    },
+    {
+      "city": "Rawalpindi",
+      "name": "Benazir Bhutto Hospital"
+    },
+    {
+      "city": "Rawalpindi",
+      "name": "Rawalpindi Institute of Cardiology"
+    },
+    {
+      "city": "Rawalpindi",
+      "name": "Cantonment General Hospital"
+    },
+    {
+      "city": "Faisalabad",
+      "name": "Allied Hospital"
+    },
+    {
+      "city": "Faisalabad",
+      "name": "Faisalabad Institute of Cardiology"
+    },
+    {
+      "city": "Faisalabad",
+      "name": "PINUM Cancer Hospital"
+    },
+    {
+      "city": "Multan",
+      "name": "Nishtar Hospital"
+    },
+    {
+      "city": "Multan",
+      "name": "Children Hospital Complex"
+    },
+    {
+      "city": "Sahiwal",
+      "name": "District Headquarter Hospital"
+    },
+    {
+      "city": "Rahim Yar Khan",
+      "name": "Sheikh Zayed Hospital"
+    },
+    {
+      "city": "Bahawalpur",
+      "name": "Bahawal Victoria Hospital"
+    },
+    {
+      "city": "Bahawalpur",
+      "name": "Institute of Nuclear Medicine and Oncology (BINO)"
+    },
+    {
+      "city": "Sargodha",
+      "name": "District Headquarter Hospital"
+    },
+    {
+      "city": "Gujrat",
+      "name": "Kidney Center Gujrat"
+    }
+  ]
+}
