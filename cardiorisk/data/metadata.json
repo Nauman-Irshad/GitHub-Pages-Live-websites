@@ -1,0 +1,34 @@
+{
+  "title": "UCI Heart Disease — processed Cleveland subset",
+  "source": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "doi": "10.24432/C52P4X",
+  "license": "CC BY 4.0",
+  "retrieved_from": "https://raw.githubusercontent.com/Nethranandps/Coronary_heart_disease/main/processed.cleveland.data",
+  "transformation": "Added UCI column names; converted numeric strings to numbers; original ? missing markers retained in CSV and represented as null in JSON. No imputation or resampling.",
+  "records": 303,
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+    "num"
+  ],
+  "missing_records": 6,
+  "target_counts": {
+    "0": 164,
+    "1": 55,
+    "2": 36,
+    "3": 35,
+    "4": 13
+  },
+  "limitations": "Historical hospital cohort; target is recorded disease status, not prospective 10-year risk. Not representative of Pakistan or general population; not a validated clinical score."
+}

@@ -11,3 +11,6 @@ GitHub Pages serves the static site only. For separate API hosting use backend/D
 
 ## Clinical gates
 Choose an appropriate validated score with a clinician, implement exactly as published, reproduce worked examples, evaluate local population fit, calibration, subgroup results and lab/no-lab mode. Document limitations, consent, review and sign-off before any clinical use. No measured performance or risk estimates are claimed.
+
+## Public dataset
+The real UCI Cleveland subset (303 records, 14 attributes) is provided in data/cleveland.csv and data/cleveland.json; provenance and limitations are in data/metadata.json. The browser dashboard computes descriptive summaries from JSON. No predictive clinical model has been fitted or validated.
